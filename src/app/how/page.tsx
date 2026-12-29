@@ -1,0 +1,20 @@
+import Link from "next/link";
+import { LIMITS, MODEL, usd } from "@/config/limits";
+import { Hero, meta, Prose } from "@/components/site/Page";
+
+export const metadata = meta("/how", "One night, hour by hour", "What NOCTASK does between the hour you choose and the page you read in the morning.");
+export default function Page() {
+  return (
+    <>
+      <Hero scene="press" icon="clock" label="One night" aside="hour by hour" title={<>From lights out to <span style={{ color: "var(--pink)" }}>a page on the table</span></>} buttons={<><Link className="btn btn-lime" href="/app">Open the desk</Link><Link className="btn btn-dark" href="/method">The method</Link></>}>Nothing here is hidden in a black box. This is the order in which a night is worked through, and what happens when something goes wrong.</Hero>
+      <Prose parts={[
+        { id: "before", title: "Before the night", body: <><p>You sign one text with your wallet, put up to {LIMITS.tasks} addresses on the list, choose an hour in your own time zone and a ceiling for the night. The server keeps that under your wallet address.</p><p>Every minute it looks for accounts whose hour has come. An account made or moved after today&apos;s hour waits until the next one; the desk shows when that is.</p></> },
+        { id: "blocks", title: "Two blocks are fixed", body: <><p>The end is a block a little behind the newest one, so that every question of this night sees the same finished state. The start is the end block of your previous page. On a first night it is the block {LIMITS.firstHours} hours earlier.</p><p>If more than {LIMITS.maxHours} hours have passed, the page starts {LIMITS.maxHours} hours back and tells you which time it does not cover.</p></> },
+        { id: "read", title: "The chain is asked", body: <><p>Each task asks for events and values between the two blocks. A night may ask {LIMITS.nightReads} questions in total. What is left is divided between the tasks that remain, so one busy token cannot use up the share of the others.</p><p>Ordinary code turns the answers into lines. A line is marked as changed, the same, or not read. &quot;The same&quot; is only written when every question behind the line was answered. If one failed, the line says &quot;not read&quot;.</p></> },
+        { id: "write", title: "A model picks the top lines", body: <><p>If at least one line changed and there is room under your ceiling, the changed lines go through {MODEL.router} to {MODEL.name} by {MODEL.provider}, without the names strangers gave their tokens. It answers with the names of up to three lines. Those lines are shown at the top exactly as code wrote them; anything else in the answer is ignored.</p><p>The highest possible price is held first. If it does not fit under your night ({usd(LIMITS.nightChoices[0], 3)} to {usd(LIMITS.nightChoices.at(-1)!, 2)}), the day or the month, no request is made and you are told so.</p></> },
+        { id: "deliver", title: "The page is put down", body: <><p>The page is saved once under your wallet and the local date. If you allowed it, your browser gets a note that it is ready, without any content. The inbox on your desk shows it either way.</p></> },
+        { id: "trouble", title: "When something breaks", body: <><ul><li>The server restarts: finished tasks are kept and the rest continues.</li><li>It restarts while the model is choosing: that summary is not ordered a second time, and you get the lines alone. What it cost is still in the bill.</li><li>The chain does not answer at all: the night is tried again a minute later, for up to {LIMITS.graceHours} hours.</li><li>The chain answers too slowly: each task has its share of the time. Lines still open then say that the time ran out, and the next page looks at the same hours again.</li><li>You delete your account during a night: the night stops at its next step and takes back what it wrote.</li><li>The store cannot be reached: nothing is paid for and nothing starts.</li></ul></> },
+      ]} />
+    </>
+  );
+}
