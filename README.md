@@ -101,7 +101,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$NOCTASK is the NOCTASK token on Robinhood Chain. Contract address: announced on https://noctask.xyz at launch. It has no promised value. The site works without it; lower prices, more slots and an earlier place in the queue are a concept and are not built.
+$NOCTASK is the NOCTASK token on Robinhood Chain. Its only contract address is `0x57d9f4d746bfa3f030c4ec5bb232f80591602d36`, and it is also on https://noctask.xyz/token. It has no promised value. The site works without it; lower prices, more slots and an earlier place in the queue are a concept and are not built.
 
 ## Deploy your own
 
